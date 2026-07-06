@@ -85,7 +85,7 @@ export default function App() {
 
       if (introWords.length) {
         gsap.to(introWords, {
-          color: '#FFFFFF',
+          color: '#444444',
           opacity: 1,
           stagger: 0.08,
           ease: 'none',
@@ -97,6 +97,32 @@ export default function App() {
           },
         });
       }
+
+      gsap.utils.toArray('[data-why-parallax-x]').forEach((element) => {
+        const xDistance = Number(element.dataset.whyParallaxX) || 100;
+        const yDistance = Number(element.dataset.whyParallaxY) || 180;
+
+        gsap.fromTo(
+          element,
+          {
+            x: xDistance * -0.35,
+            y: yDistance * 0.35,
+            rotate: -4,
+          },
+          {
+            x: xDistance * 0.45,
+            y: yDistance * -0.45,
+            rotate: 4,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: element.closest('.section--why') || element,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          },
+        );
+      });
 
       gsap.utils.toArray('[data-parallax]').forEach((element) => {
         const distance = Number(element.dataset.parallax) || 80;

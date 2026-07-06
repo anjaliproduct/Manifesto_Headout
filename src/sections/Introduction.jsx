@@ -1,11 +1,9 @@
 import blob from '../blob.png';
 import flower from '../Flower.png';
-import locationThree from '../Location 3.svg';
 
 const introParallaxImages = [
   { src: blob, className: 'intro-parallax__item--blob', x: 120, y: 260 },
   { src: flower, className: 'intro-parallax__item--flower', x: -140, y: 320 },
-  { src: locationThree, className: 'intro-parallax__item--location-three', x: 180, y: 280 },
 ];
 
 const introBodyCopy =
